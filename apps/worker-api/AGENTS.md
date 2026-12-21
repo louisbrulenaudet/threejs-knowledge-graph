@@ -8,6 +8,8 @@ Starter surface: `GET /api/v1/health` returns `{ status, version }` (semver from
 
 Rules that load with this app: `backend/hono-gateway` (middleware order, CORS/CSRF, errors, validation), `backend/service-bindings`, `backend/workers-config` and `backend/workers-cache` (with `cloudflare.config.ts`).
 
+Atlas uses `GET /api/v1/graph` for its seed and community metadata. The browser expands the synthetic graph.
+
 ## Structure
 
 ```

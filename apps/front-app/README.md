@@ -10,24 +10,21 @@ pnpm turbo run dev --filter=front-app   # Vite on http://localhost:5174, plus th
 
 Run commands from the repository root, or with `pnpm -w` from this directory: raw package scripts bypass Turbo's dependency graph. Build, preview, deploy, test, and bundle-analysis commands are listed in [AGENTS.md](AGENTS.md).
 
-## How a request flows
+## Exploring the graph
 
-The shipped health check shows the chain every feature follows:
+Open `/` in a WebGL 2 browser. Drag to orbit, right-drag to pan and scroll to zoom. Touch supports one-finger orbit and two-finger pan and pinch. Select a point to inspect its direct neighbors. The top-right **Affichage** button opens camera controls, color palettes, labels, links and density presets. **Légère**, **Moyenne** and **Maximale** generate 200,000, 500,000 and 1,000,000 nodes respectively.
 
-```mermaid
-flowchart LR
-  Router["TanStack Router<br/>src/routes/* + router.tsx"] --> Hooks["src/hooks/<br/>use-api-health.ts"]
-  QueryClient["src/config/query-client.ts"] --> Hooks
-  Env["src/config/env.ts<br/>VITE_API_BASE_URL → apiBaseUrl"] --> Svc
-  Hooks --> QO["src/services/worker-api/<br/>health-query-options.ts"]
-  QO --> Svc["src/services/worker-api/health.ts"]
-  Svc --> Fetch["src/utils/fetch-api.ts<br/>fetchJsonWithSchema"]
-  Fetch -- "GET /api/v1/health<br/>X-Request-Id read from the response" --> API["worker-api :8700 (HTTP only)"]
-  API --> Parse["@repo/dtos-common/api<br/>HealthResponseSchema parse"]
-  Parse --> UI["React UI<br/>components/health/StackCheck"]
+## Data and rendering
 
-  style API fill:#fff3e0
-```
+TanStack Query loads `GET /api/v1/graph` through `graph-query-options.ts`. The client validates the seed, community names, colors and centers with `GraphResponseSchema`. Change the fixture in `apps/worker-api/src/routes/graph.ts` to reproduce a different network.
+
+In [the graph component](src/components/graph/), `layout-worker.ts` transfers positions, packed sizes and pairs of zero-based node indices to the main thread. The arrays total about 23 MB at one million nodes before GPU copies. The [points](https://threejs.org/docs/pages/Points.html) and [line segments](https://threejs.org/docs/pages/LineSegments.html) share vertex attributes. The renderer draws on demand and adds a separate highlight for selected links.
+
+The vertex shader maps the original X coordinate to three color stops. Switching palettes updates uniforms without rebuilding the network. The gradient stays attached to the nodes when the camera rotates. Community labels sample their center on that gradient. The API still supplies its original community colors for other clients.
+
+During motion the renderer starts with at most 200,000 nodes. The renderer averages frame times over eight frames. An average above 22 ms reduces the budget down to 60,000 nodes. After twelve consecutive averages below 18 ms, the budget grows by 15% up to 200,000. The full graph returns when the camera stops. To verify the transition, inspect WebGL draw calls during rotation and after stopping. At maximum density the final frame draws 1,000,000 points and 2,499,998 line indices.
+
+For real data, replace the generator and its metadata source together. The current generator interleaves communities by node index, puts community centers first and points each edge back to an earlier node. The UI uses that ordering for labels and neighbor details. [Draw ranges](https://threejs.org/docs/pages/BufferGeometry.html#setDrawRange) rely on each prefix containing all endpoints of its links. Adapt `linkCount` and the community lookup if the source has a different ordering.
 
 ## Environment
 
