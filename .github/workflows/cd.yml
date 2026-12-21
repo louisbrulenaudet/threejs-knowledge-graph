@@ -85,7 +85,7 @@ jobs:
           : "${VITE_API_BASE_URL:?repository variable required - the production origin used as the environment url and smoke target}"
 
       - name: Setup pnpm and Node.js
-        uses: pnpm/setup@a0881977cd8ea73b1ed212236c99ca10dcc80cf4 # v3.1.1
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           runtime: node@26
           install: false
