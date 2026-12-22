@@ -1,4 +1,4 @@
-# Monorepo starter based on pnpm with Cloudflare, Hono, React, Vite and Tailwind 🚚⛅
+# Atlas · 3D knowledge graph
 
 [![Oxc](https://img.shields.io/static/v1?label=lint%2Fformat&message=Oxc&color=blue&logo=oxc&logoColor=white)](https://oxc.rs/)
 [![TypeScript](https://img.shields.io/static/v1?label=language&message=TypeScript&color=blue&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -6,7 +6,7 @@
 [![pnpm](https://img.shields.io/static/v1?label=package%20manager&message=pnpm&color=blueviolet&logo=pnpm&logoColor=white)](https://pnpm.io/)
 [![Turborepo](https://img.shields.io/static/v1?label=build&message=Turborepo&color=blueviolet&logo=turborepo&logoColor=white)](https://turborepo.dev/docs)
 
-A minimal, production-oriented monorepo starter built on pnpm workspaces with Turborepo, Cloudflare Workers, Hono, React (Vite), **Tailwind CSS v4**, and **TanStack Router/Query**. It ships two apps - [`worker-api`](apps/worker-api/README.md), a Hono HTTP gateway, and [`front-app`](apps/front-app/README.md), a React SPA that calls it over HTTP - plus the shared packages, CI/CD, and agent tooling to grow into more Workers.
+Atlas explores a synthetic network of 200,000 to one million nodes in Three.js. The [React application](apps/front-app/README.md) fetches a reproducible dataset from the [Hono gateway](apps/worker-api/README.md) with TanStack Query. A dedicated browser worker expands that dataset into typed arrays.
 
 ## Architecture
 
@@ -105,7 +105,7 @@ No env file is needed for a first run. A Worker app takes local secrets from a g
 
 1. `pnpm dev` starts every dev server (`cf dev`, which runs Vite with the Cloudflare plugin for both apps).
 2. `http://localhost:8700/api/v1/health` answers `{ "status": "ok", "version": "0.0.0" }`.
-3. `http://localhost:5174` serves the SPA; its Stack check card shows the API status, version, latency, and request id.
+3. Open `http://localhost:5174` in a WebGL 2 browser. Use the top-right **Affichage** button to adjust density and camera controls.
 4. **Shift+Alt+D** reveals the Vite DevTools dock. Its Rolldown panel stays empty until the analyze build has run: `VITE_API_BASE_URL=http://localhost:8700 pnpm --filter=front-app run analyze`.
 
 Work on one app with `pnpm turbo run dev --filter=worker-api`. `pnpm run` lists every root script; `pnpm run check` is the seconds-long static check and `pnpm run ci` the full local PR gate. Every PR also gets a non-blocking **Code quality** comment listing the unused code (Knip) and duplicated code (jscpd) it adds or resolves; `pnpm knip` and `pnpm jscpd` show the whole repo locally.

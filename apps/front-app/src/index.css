@@ -2,6 +2,35 @@
 @source "../index.html";
 @source "./**/*.{ts,tsx}";
 
+@utility atlas {
+  color-scheme: dark;
+  --background: #07090e;
+  --foreground: #f4f6fb;
+  --card: #14171f;
+  --muted-foreground: #a0a6b5;
+  --border: #ffffff22;
+  --primary: #7edcff;
+  --secondary: #ffffff13;
+  background-image: radial-gradient(
+    ellipse at center,
+    #101523,
+    transparent 71%
+  );
+}
+
+@utility glass {
+  @apply rounded-xl border border-border bg-card/85 shadow-lg backdrop-blur-md;
+}
+
+@utility tool {
+  @apply inline-flex size-10 cursor-pointer items-center justify-center rounded-lg transition-colors hover:bg-secondary aria-pressed:bg-secondary aria-pressed:text-primary;
+  & svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.75;
+  }
+}
+
 @theme {
   --color-*: initial;
 

@@ -33,6 +33,7 @@ catalog:
   '@types/node': 26.6.12
   '@types/react': ^19.3.4
   '@types/react-dom': ^19.3.0
+  '@types/three': ^0.187.0
   '@vitejs/devtools': ^0.9.2
   '@vitejs/devtools-oxc': ^0.9.2
   '@vitejs/devtools-rolldown': ^0.9.2
@@ -47,6 +48,7 @@ catalog:
   hono: ^5.0.3
   jscpd: ^5.4.4
   knip: ^6.57.0
+  lucide-react: ^1.93.0
   oxc-transform-react: ^0.156.0
   oxfmt: ^0.83.0
   oxlint: ^1.98.0
@@ -60,6 +62,7 @@ catalog:
   skills: ^1.11.0
   syncpack: ^15.6.0
   tailwindcss: ^4.3.5
+  three: ^0.187.0
   turbo: 2.11.17
   typescript: ^7.1.2
   typescript7: npm:typescript@^7.1.2

@@ -19,6 +19,7 @@ import { version } from "../package.json";
 import { corsMiddleware } from "./middlewares/cors";
 import { csrfMiddleware } from "./middlewares/csrf";
 import echoRoute from "./routes/echo";
+import graphRoute from "./routes/graph";
 import healthRoute from "./routes/health";
 
 const API_TIMEOUT_MS = 15_000;
@@ -74,6 +75,7 @@ api.use("/echo", async function hideEchoInProduction(c, next) {
 });
 
 api.route("/echo", echoRoute);
+api.route("/graph", graphRoute);
 api.route("/health", healthRoute);
 
 app.route("/api/v1", api);

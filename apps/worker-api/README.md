@@ -19,6 +19,7 @@ Bindings, the Worker name and observability per mode live in [`cloudflare.config
 
 ## What ships today
 
+- `GET /api/v1/graph` returns the seed and community metadata for Atlas. A fixed-size response keeps CPU and memory use independent of graph size within the [Workers limits](https://developers.cloudflare.com/workers/platform/limits/).
 - `GET /api/v1/health` returns the release semver in `version`; the `X-Worker-Version-Id` header carries the opaque Worker version id.
 - `POST /api/v1/echo` is the worked `zValidator` example ([`src/routes/echo.ts`](src/routes/echo.ts)): it validates the JSON body and the `?uppercase=true` query flag, and answers a validation failure with `{ error, requestId, issues }`. It is not mounted in production (404 there), because it reflects caller input on an unauthenticated route with no rate limit.
 - Every response carries `X-Request-Id`, and every error body is `{ error, requestId }`, so a caller can quote the id of a failure and you can find it in the logs.
